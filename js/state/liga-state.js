@@ -169,7 +169,11 @@ export const ligaState = {
       this.cargando = false;
     }
   },
+<<<<<<< HEAD
 
+=======
+  
+>>>>>>> e22f7e2 (Se agrega la fase de playoff)
   _procesarEstadisticasYPosiciones() {
     this.equiposMap = {};
 
@@ -339,6 +343,7 @@ export const ligaState = {
   },
 
   obtenerMaxFechasFixture() {
+<<<<<<< HEAD
     const ligaActiva = this.currentLigaFixture || "LIGA_A";
     const equiposLiga = this.ligasData[ligaActiva] || [];
     const cantEquipos = equiposLiga.length;
@@ -397,6 +402,45 @@ export const ligaState = {
     this._fixtureDetallesCache[partidoId] = data;
   },
 
+=======
+    return this._fixture.length > 0
+      ? Math.max(...this._fixture.map((p) => Number(p.fecha_numero || 1)))
+      : 5;
+  },
+
+  obtenerEquiposGrid() {
+    let deLiga = this.ligasData[this._currentLigaEquipos] || [];
+    const texto = this._filtroTextoEquipos.toLowerCase().trim();
+    if (texto !== "") {
+      return deLiga.filter((e) => e.nombre.toLowerCase().includes(texto));
+    }
+    return deLiga;
+  },
+
+  obtenerJugadoresDeEquipo(equipoId) {
+    return this._jugadores.filter(
+      (j) => String(j.equipo_id) === String(equipoId),
+    );
+  },
+
+  obtenerJugadorPorId(jugadorId) {
+    return (
+      this._jugadores.find((j) => Number(j.id) === Number(jugadorId)) || {
+        id: jugadorId,
+        nombre: "Jugador",
+      }
+    );
+  },
+
+  obtenerPlanillaPartidoCache(partidoId) {
+    return this._fixtureDetallesCache[partidoId] || null;
+  },
+
+  guardarPlanillaEnCache(partidoId, data) {
+    this._fixtureDetallesCache[partidoId] = data;
+  },
+
+>>>>>>> e22f7e2 (Se agrega la fase de playoff)
   obtenerHistorialJugador(jugadorId) {
     if (!jugadorId || !this._todosDetallesJuegos) return [];
 
@@ -533,4 +577,8 @@ export const ligaState = {
       final.equipo_2_id = sf2.ganador_id;
     }
   },
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> e22f7e2 (Se agrega la fase de playoff)
