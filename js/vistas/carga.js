@@ -3,12 +3,7 @@ import { SelectorPartido } from "../componentes/carga/SelectorPartido.js";
 import { AcordeonITTF } from "../componentes/carga/AcordeonITTF.js";
 import { ComprobantesForm } from "../componentes/carga/ComprobantesForm.js";
 import { subirComprobantesPartido } from "../utils/storage-helper.js";
-<<<<<<< HEAD
 import { propagarGanadoresPlayoffs } from "../componentes/liga/playoffLogic.js";
-=======
-import { propagarGanadoresPlayoffs } from "../componentes/liga/playoffLogic.js";    
-
->>>>>>> e22f7e2 (Se agrega la fase de playoff)
 
 export class CargaVista {
   constructor() {
@@ -67,11 +62,7 @@ export class CargaVista {
     this.actualizarDesplegablePartidos();
     this.limpiarFormularioCompleto();
   }
-<<<<<<< HEAD
 
-=======
-    
->>>>>>> e22f7e2 (Se agrega la fase de playoff)
   // Método auxiliar para obtener los números de fecha según la liga
   obtenerNumerosFechas() {
     const partidosDeLiga = this.partidosCache.filter(
@@ -103,7 +94,6 @@ export class CargaVista {
 
     if (this.acordeon && typeof this.acordeon.resetearEstado === "function") {
       this.acordeon.resetearEstado();
-<<<<<<< HEAD
     }
 
     if (this.comprobantes && typeof this.comprobantes.limpiar === "function") {
@@ -235,109 +225,6 @@ export class CargaVista {
       return;
     }
 
-=======
-    }
-
-    if (this.comprobantes && typeof this.comprobantes.limpiar === "function") {
-      this.comprobantes.limpiar();
-    }
-  }
-
-  conectarEventos(container = document) {
-    // Asignación de botones de cambio de liga si existen fuera del SelectorPartido
-    const btnA = container.querySelector("#btn-liga-a");
-    const btnB = container.querySelector("#btn-liga-b");
-
-    if (btnA) btnA.onclick = () => this.cambiarLiga("LIGA_A");
-    if (btnB) btnB.onclick = () => this.cambiarLiga("LIGA_B");
-
-    // Formulario principal de envío
-    const formEnvio = container.querySelector("#form-envio-planilla");
-    if (formEnvio) {
-      formEnvio.onsubmit = (e) => this.guardar(e);
-    }
-  }
-
-  async cargarDatos() {
-    await ligaState.init(window.supabase);
-
-    const [resPartidos, resEquipos, resPlayoffs] = await Promise.all([
-      window.supabase.from("fixture").select("*"),
-      window.supabase.from("equipos").select("*"),
-      window.supabase.from("liga_playoffs").select("*"),
-    ]);
-
-    const partidosRegulares = (resPartidos.data || []).map((p) => ({
-      ...p,
-      esPlayoff: false,
-    }));
-
-    const partidosPlayoffs = (resPlayoffs.data || []).map((p) => ({
-      ...p,
-      esPlayoff: true,
-      local_id: p.equipo_1_id,
-      visitante_id: p.equipo_2_id,
-      score_local:
-        p.puntos_equipo_1 !== null && p.puntos_equipo_1 !== undefined
-          ? p.puntos_equipo_1
-          : null,
-      score_visitante:
-        p.puntos_equipo_2 !== null && p.puntos_equipo_2 !== undefined
-          ? p.puntos_equipo_2
-          : null,
-    }));
-
-    // Unificamos el caché
-    this.partidosCache = [...partidosRegulares, ...partidosPlayoffs];
-
-    (resEquipos.data || []).forEach(
-      (eq) => (this.equiposMapa[eq.id] = eq.nombre || `Club ${eq.id}`),
-    );
-
-    this.poblarFechas();
-    this.actualizarDesplegablePartidos();
-  }
-
-  async alSeleccionarPartido(partidoId) {
-    this.partidoId = partidoId;
-    this.limpiarFormularioCompleto();
-
-    if (!partidoId) return;
-
-    // Búsqueda exacta por ID
-    const partido = this.partidosCache.find(
-      (p) => String(p.id) === String(partidoId),
-    );
-    if (!partido) return;
-
-    const estadoUpper = String(partido.estado || "")
-      .toUpperCase()
-      .trim();
-
-    // REGLA DE BLOQUEO:
-    let estaCerrado = false;
-    if (partido.esPlayoff) {
-      estaCerrado = estadoUpper === "FINALIZADO" || estadoUpper === "CERRADO";
-    } else {
-      estaCerrado =
-        estadoUpper === "FINALIZADO" ||
-        estadoUpper === "CERRADO" ||
-        partido.score_local !== null ||
-        partido.walkover !== null;
-    }
-
-    if (estaCerrado) {
-      this.actualizarTotales(
-        partido.score_local ?? 0,
-        partido.score_visitante ?? 0,
-      );
-      alert(
-        "🔒 Esta serie se encuentra cerrada y no permite la carga de nuevos resultados.",
-      );
-      return;
-    }
-
->>>>>>> e22f7e2 (Se agrega la fase de playoff)
     // Si la llave no tiene los dos equipos definidos aún
     if (!partido.local_id || !partido.visitante_id) {
       alert(
@@ -686,11 +573,7 @@ export class CargaVista {
       if (chkLocalWO) valorWalkover = "LOCAL";
       if (chkVisitanteWO) valorWalkover = "VISITANTE";
 
-<<<<<<< HEAD
       // D. Actualizar el partido principal con los resultados y URLs
-=======
-        // D. Actualizar el partido principal con los resultados y URLs 
->>>>>>> e22f7e2 (Se agrega la fase de playoff)
       if (esPlayoff) {
         let ganadorId = null;
         let puntosEq1 = scoreLocal;
@@ -732,7 +615,6 @@ export class CargaVista {
         // ⚡ 2. Refrescar estado y caché local
         await this.cargarDatos();
       } else {
-<<<<<<< HEAD
         // ⚡ Ajuste de marcadores para Fase Regular si hubo Walkover (WO)
         let scoreFinalLocal = scoreLocal;
         let scoreFinalVisitante = scoreVisitante;
@@ -752,13 +634,6 @@ export class CargaVista {
           .update({
             score_local: scoreFinalLocal, // <--- Usamos la variable corregida
             score_visitante: scoreFinalVisitante, // <--- Usamos la variable corregida
-=======
-        const { error: errUpdate } = await window.supabase
-          .from("fixture")
-          .update({
-            score_local: scoreLocal,
-            score_visitante: scoreVisitante,
->>>>>>> e22f7e2 (Se agrega la fase de playoff)
             estado: "Finalizado",
             url_acta: urlPlanilla,
             url_pago_local: urlPagoLoc,
