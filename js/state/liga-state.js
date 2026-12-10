@@ -216,13 +216,23 @@ export const ligaState = {
 
           if (quienFalto === "LOCAL") {
             eqLocal.sp += 1;
+            eqLocal.pp += 5;
+            eqLocal.sets_contra += 15;
             eqLocal.pts += 0;
+
             eqVisitante.sg += 1;
+            eqVisitante.pg += 5;
+            eqVisitante.sets_favor += 15;
             eqVisitante.pts += 2;
           } else if (quienFalto === "VISITANTE") {
             eqVisitante.sp += 1;
+            eqVisitante.pp += 5;
+            eqVisitante.sets_contra += 15;
             eqVisitante.pts += 0;
+
             eqLocal.sg += 1;
+            eqLocal.pg += 5;
+            eqLocal.sets_favor += 15;
             eqLocal.pts += 2;
           } else {
             const scoreLoc = Number(partido.score_local || 0);
