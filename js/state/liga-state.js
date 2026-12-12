@@ -214,61 +214,71 @@ export const ligaState = {
             ? String(partido.walkover).toUpperCase().trim()
             : null;
 
-          if (quienFalto === "LOCAL") {
-            eqLocal.sp += 1;
-            eqLocal.pp += 5;
-            eqLocal.sets_contra += 15;
-            eqLocal.pts += 0;
+if (quienFalto === "LOCAL") {
+  eqLocal.sp += 1;
+  eqLocal.pp += 5;
+  eqLocal.sets_contra += 15;
+  eqLocal.pts += 0;
 
-            eqVisitante.sg += 1;
-            eqVisitante.pg += 5;
-            eqVisitante.sets_favor += 15;
-            eqVisitante.pts += 2;
-          } else if (quienFalto === "VISITANTE") {
-            eqVisitante.sp += 1;
-            eqVisitante.pp += 5;
-            eqVisitante.sets_contra += 15;
-            eqVisitante.pts += 0;
+  eqVisitante.sg += 1;
+  eqVisitante.pg += 5;
+  eqVisitante.sets_favor += 15;
+  eqVisitante.pts += 2;
+} else if (quienFalto === "VISITANTE") {
+  eqVisitante.sp += 1;
+  eqVisitante.pp += 5;
+  eqVisitante.sets_contra += 15;
+  eqVisitante.pts += 0;
 
-            eqLocal.sg += 1;
-            eqLocal.pg += 5;
-            eqLocal.sets_favor += 15;
-            eqLocal.pts += 2;
-          } else {
-            const scoreLoc = Number(partido.score_local || 0);
-            const scoreVis = Number(partido.score_visitante || 0);
+  eqLocal.sg += 1;
+  eqLocal.pg += 5;
+  eqLocal.sets_favor += 15;
+  eqLocal.pts += 2;
+} else if (quienFalto === "AMBOS") {
+  eqLocal.sp += 1;
+  eqLocal.pp += 5;
+  eqLocal.sets_contra += 15;
+  eqLocal.pts += 0;
 
-            eqLocal.pg += scoreLoc;
-            eqLocal.pp += scoreVis;
-            eqVisitante.pg += scoreVis;
-            eqVisitante.pp += scoreLoc;
+  eqVisitante.sp += 1;
+  eqVisitante.pp += 5;
+  eqVisitante.sets_contra += 15;
+  eqVisitante.pts += 0;
+} else {
+  const scoreLoc = Number(partido.score_local || 0);
+  const scoreVis = Number(partido.score_visitante || 0);
 
-            // Suma de sets individuales para criterio de desempate
-            const detalles = this._fixtureDetallesCache[partido.id] || [];
-            detalles.forEach((d) => {
-              const sL = Number(d.score_sets_local || 0);
-              const sV = Number(d.score_sets_visitante || 0);
-              eqLocal.sets_favor += sL;
-              eqLocal.sets_contra += sV;
-              eqVisitante.sets_favor += sV;
-              eqVisitante.sets_contra += sL;
-            });
+  eqLocal.pg += scoreLoc;
+  eqLocal.pp += scoreVis;
+  eqVisitante.pg += scoreVis;
+  eqVisitante.pp += scoreLoc;
 
-            if (scoreLoc > scoreVis) {
-              eqLocal.sg += 1;
-              eqLocal.pts += 2;
-              eqVisitante.sp += 1;
-              eqVisitante.pts += 1;
-            } else if (scoreVis > scoreLoc) {
-              eqVisitante.sg += 1;
-              eqVisitante.pts += 2;
-              eqLocal.sp += 1;
-              eqLocal.pts += 1;
-            } else {
-              eqLocal.pts += 2;
-              eqVisitante.pts += 2;
-            }
-          }
+  // Suma de sets individuales para criterio de desempate
+  const detalles = this._fixtureDetallesCache[partido.id] || [];
+  detalles.forEach((d) => {
+    const sL = Number(d.score_sets_local || 0);
+    const sV = Number(d.score_sets_visitante || 0);
+    eqLocal.sets_favor += sL;
+    eqLocal.sets_contra += sV;
+    eqVisitante.sets_favor += sV;
+    eqVisitante.sets_contra += sL;
+  });
+
+  if (scoreLoc > scoreVis) {
+    eqLocal.sg += 1;
+    eqLocal.pts += 2;
+    eqVisitante.sp += 1;
+    eqVisitante.pts += 1;
+  } else if (scoreVis > scoreLoc) {
+    eqVisitante.sg += 1;
+    eqVisitante.pts += 2;
+    eqLocal.sp += 1;
+    eqLocal.pts += 1;
+  } else {
+    eqLocal.pts += 2;
+    eqVisitante.pts += 2;
+  }
+}
         }
       }
     });
